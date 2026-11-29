@@ -1,4 +1,4 @@
-var CACHE='playground-v32';
+var CACHE='playground-v33';
 var FILES=["./", "index.html", "math.html", "maze.html", "hidden.html", "art/aivazovsky.jpg", "art/bellotto.jpg", "art/boilly.jpg", "art/gogh.jpg", "art/kandinsky.jpg", "art/matisse.jpg", "art/monet.jpg", "art/pissarro.jpg", "art/rousseau.jpg", "art/rubens.jpg", "art/shishkin.jpg", "art/signac.jpg", "art/troyon.jpg", "memory.html", "hospital.html", "clock.html", "robot.html", "puzzle.html", "coloring.html", "sudoku.html", "hangul.html", "piano.html", "english.html", "coding.html", "compose.html", "paint.html", "restaurant.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});

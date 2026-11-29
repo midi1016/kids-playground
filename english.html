@@ -419,7 +419,7 @@ SCR.trace=function(ch){
   var cv=document.getElementById('pad'),dpr=window.devicePixelRatio||1;cv.width=Math.round(S*dpr);cv.height=Math.round(S*dpr);
   TC.cv=cv;TC.ctx=cv.getContext('2d');TC.ctx.setTransform(dpr,0,0,dpr,0,0);TC.S=S;
   TC.ink=document.createElement('canvas');TC.ink.width=TC.ink.height=200;TC.ictx=TC.ink.getContext('2d');TC.inked=0;TC.hint=false;
-  drawPad();bindPad();setTimeout(function(){sayEn(ch.toUpperCase()+'.');},250);
+  strokes=[];bindPad();drawPad();setTimeout(function(){sayEn(ch.toUpperCase()+'.');},250);
 };
 var strokes=[];
 function drawPad(){
