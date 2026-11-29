@@ -47,6 +47,15 @@ h2{font-weight:normal;font-size:28px;text-align:center;margin:18px 0 10px}
 .sbtn{background:#fff;border-radius:20px;padding:12px 4px;font-size:30px;box-shadow:0 5px 0 var(--line);min-height:86px}
 .sbtn small{display:block;font-size:16px;color:#f0a500;min-height:18px}
 .sbtn.lock{opacity:.4;pointer-events:none}
+.themes{display:flex;gap:12px;justify-content:center;margin:16px 0 0}
+.tbtn{background:#fff;border-radius:20px;padding:10px 22px;font-size:24px;box-shadow:0 5px 0 var(--line);border:4px solid transparent}
+.tbtn.sel{border-color:var(--ink)}
+@media (orientation:portrait){.pill .by{display:none}}
+.sbtn.art{background-size:cover;background-position:center;position:relative;min-height:96px;border:4px solid #c9a24a;padding:6px 4px}
+.sbtn.art .no{display:inline-block;background:rgba(255,255,255,.88);border-radius:12px;padding:0 10px;font-size:24px}
+.sbtn.art small{background:rgba(255,255,255,.85);border-radius:8px;display:inline-block;padding:0 4px;margin-top:4px}
+.loading{text-align:center;font-size:34px;padding-top:22vh;line-height:1.5}.loading small{font-size:20px;color:var(--sub)}
+.pinfo{background:#fff8e6;border:3px solid #c9a24a;border-radius:16px;padding:10px 14px;margin:10px 0;font-size:20px;line-height:1.45}.pinfo span{color:#6f6040;font-size:18px}
 .sbtn:active,.btn:active,.hb:active{transform:translateY(3px);box-shadow:none}
 .btn{display:block;width:100%;font-size:28px;padding:18px;border-radius:22px;background:var(--main);color:#fff;box-shadow:0 6px 0 var(--main-d);margin-top:12px}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--line)}
@@ -448,8 +457,9 @@ function buildScene2(kind,dens){var L=[],gy=ri(480,520),i;
 
 /*GAME-START*/
 var STAGES=10,KEY='kidsHidden.v2',VW=1000,VH=750;
-var D={mode:'find',unlocked:{find:1,diff:1},best:{find:{},diff:{}},music:true,sfx:true};
+var D={mode:'find',theme:'line',unlocked:{find:1,diff:1,pfind:1,pdiff:1},best:{find:{},diff:{},pfind:{},pdiff:{}},music:true,sfx:true};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o)D[k]=o[k];}}catch(e){}
+['pfind','pdiff'].forEach(function(k){if(!D.unlocked[k])D.unlocked[k]=1;if(!D.best[k])D.best[k]={};});if(!D.theme)D.theme='line';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 
@@ -521,6 +531,65 @@ function buildDiff(stage){
   return {mode:'diff',name:SCENE_NAMES[kind],svgL:svgOf(parts),svgR:svgOf(right,'',add),diffs:diffs,need:diffs.length,targets:diffs};
 }
 
+// ===== 🖼️ 명화 모드 =====
+var PAINTS=[
+ {f:'shishkin',t:'소나무 숲의 아침',a:'이반 시시킨',y:'1889년',s:'숲속에서 아기 곰들이 쓰러진 나무 위에서 놀고 있어요.'},
+ {f:'monet',t:'양귀비 들판',a:'클로드 모네',y:'1887년쯤',s:'모네는 햇빛에 따라 달라지는 색을 빠르게 그린 인상주의 화가예요.'},
+ {f:'gogh',t:'별이 빛나는 밤',a:'빈센트 반 고흐',y:'1889년',s:'소용돌이치는 밤하늘과 반짝이는 별을 그렸어요.'},
+ {f:'rousseau',t:'뤽상부르 정원',a:'앙리 루소',y:'1909년',s:'루소는 그림을 학교에서 배우지 않고 혼자 익힌 화가예요.'},
+ {f:'troyon',t:'시장 가는 길',a:'콩스탕 트루아용',y:'1859년',s:'소·양·당나귀와 함께 아침 안개 속을 걸어가요.'},
+ {f:'matisse',t:'붉은 방',a:'앙리 마티스',y:'1908년',s:'식탁보의 파란 무늬가 빨간 벽까지 이어져요.'},
+ {f:'kandinsky',t:'무르나우 풍경',a:'바실리 칸딘스키',y:'1908년',s:'색을 아주 과감하게 썼어요. 나중에 추상화를 처음 그린 화가 중 한 명이 돼요.'},
+ {f:'rubens',t:'무지개가 있는 풍경',a:'페테르 파울 루벤스',y:'1630년대',s:'오른쪽 하늘에 무지개가 떠 있어요. 찾았나요?'},
+ {f:'signac',t:'마르세유 항구',a:'폴 시냐크',y:'1906년',s:'작은 점을 콕콕 찍어서 그렸어요. 이것을 점묘법이라고 해요.'},
+ {f:'aivazovsky',t:'아홉 번째 파도',a:'이반 아이바좁스키',y:'1850년',s:'폭풍이 지나간 바다에서 사람들이 해 뜨는 쪽을 바라봐요.'},
+ {f:'boilly',t:'당구 게임',a:'루이레오폴드 부알리',y:'1807년',s:'200년 전 사람들이 모여서 당구를 치고 구경해요.'},
+ {f:'pissarro',t:'파리 몽마르트르 거리',a:'카미유 피사로',y:'1897년',s:'호텔 창문에서 내려다본 복잡한 거리 모습이에요.'},
+ {f:'bellotto',t:'드레스덴 광장',a:'베르나르도 벨로토',y:'1750년쯤',s:'270년 전 독일 도시를 사진처럼 자세하게 그렸어요.'}];
+function artKey(){return (D.theme==='art'?'p':'')+D.mode;}
+function nStages(){return D.theme==='art'?PAINTS.length:STAGES;}
+// 그림을 1000×750에 꽉 차게(가운데 잘라) 그려서 색을 읽는다
+function loadArt(P,cb){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=VW;c.height=VH;var x=c.getContext('2d'),k=Math.max(VW/im.width,VH/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(VW-w)/2,(VH-h)/2,w,h);
+    var d=null;try{d=x.getImageData(0,0,VW,VH).data;}catch(e){}cb({d:d,c:c});};im.onerror=function(){cb(null);};im.src='art/'+P.f+'.jpg';}
+function px(S,x,y){if(!S.d)return [128,128,128];x=Math.max(0,Math.min(VW-1,x|0));y=Math.max(0,Math.min(VH-1,y|0));var i=(y*VW+x)*4;return [S.d[i],S.d[i+1],S.d[i+2]];}
+function avg(S,x,y,r){var s=[0,0,0],n=0;for(var a=-2;a<=2;a++)for(var b=-2;b<=2;b++){var p=px(S,x+a*r/2.5,y+b*r/2.5);s[0]+=p[0];s[1]+=p[1];s[2]+=p[2];n++;}return [s[0]/n,s[1]/n,s[2]/n];}
+function vari(S,x,y,r){var m=avg(S,x,y,r),v=0,n=0;for(var a=-2;a<=2;a++)for(var b=-2;b<=2;b++){var p=px(S,x+a*r/2.5,y+b*r/2.5);v+=Math.abs(p[0]-m[0])+Math.abs(p[1]-m[1])+Math.abs(p[2]-m[2]);n++;}return v/n;}
+function pdiff(S,x1,y1,x2,y2,r,flip){var v=0,n=0;for(var a=-3;a<=3;a++)for(var b=-3;b<=3;b++){if(a*a+b*b>9)continue;var p=px(S,x1+a*r/3.2,y1+b*r/3.2),q=px(S,x2+(flip?-a:a)*r/3.2,y2+b*r/3.2);v+=Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])+Math.abs(p[2]-q[2]);n++;}return v/n;}
+function sat(c){var mx=Math.max(c[0],c[1],c[2]),mn=Math.min(c[0],c[1],c[2]);return mx?(mx-mn)/mx:0;}
+function lum(c){return 0.3*c[0]+0.59*c[1]+0.11*c[2];}
+function hexc(c){return '#'+c.map(function(v){v=Math.max(0,Math.min(255,Math.round(v)));return (v<16?'0':'')+v.toString(16);}).join('');}
+function artSvg(src,mid){return '<svg viewBox="0 0 '+VW+' '+VH+'" width="100%" height="100%" preserveAspectRatio="none" style="display:block"><image href="'+src+'" x="0" y="0" width="'+VW+'" height="'+VH+'" preserveAspectRatio="none"/>'+(mid||'')+'<g class="marks"></g><g class="fx"></g></svg>';}
+function farFrom(list,x,y,d){return list.every(function(o){return Math.hypot(o.x-x,o.y-y)>d+(o.s||o.r*2||0)/2;});}
+function buildPFind(stage,P,S){var n=Math.min(11,5+Math.floor(stage/2)),items=[],used={},extra='',k=(stage-1)/(PAINTS.length-1);
+  var size=78-k*40,op=0.95-k*0.35,dk=0.5+k*0.33;
+  for(var t=0;t<600&&items.length<n;t++){var s=size*rf(0.9,1.15),x=rf(s/2+12,VW-s/2-12),y=rf(s/2+12,VH-s/2-12);
+    if(!farFrom(items,x,y,s*0.7+20))continue;var v=vari(S,x,y,s*0.6);if(t<400&&v<18+k*40)continue;
+    var ids=ICONS.map(function(_,i){return i;}).filter(function(i){return !used[ICONS[i][0]];});var id=ids[ri(0,ids.length-1)];used[ICONS[id][0]]=1;
+    var c=avg(S,x,y,s*0.4),L=lum(c),col=L<70?c.map(function(v){return v+(255-v)*(1-dk)*0.9+18;}):c.map(function(v){return v*dk;}),rot=rf(-1,1)*(15+k*120);
+    var g=iconSvg(id,x,y,s,rot,{sw:2.4+((1-k)*1.2),color:hexc(col)});
+    extra+='<g id="h'+items.length+'" opacity="'+op.toFixed(2)+'">'+g+'</g>';items.push({id:id,x:x,y:y,s:s*0.8,found:false});}
+  return {mode:'find',art:P,name:P.t,svg:artSvg(S.c.toDataURL('image/jpeg',0.9),extra),items:items,need:items.length,targets:items};}
+function patch(S,ty,x,y,r,sx,sy){var pc=document.createElement('canvas'),n=Math.ceil(2*r);pc.width=pc.height=n;var q=pc.getContext('2d');
+  if(ty==='mirror'){q.translate(n,0);q.scale(-1,1);q.drawImage(S.c,x-r,y-r,n,n,0,0,n,n);q.setTransform(1,0,0,1,0,0);}
+  else q.drawImage(S.c,(ty==='clone'?sx:x)-r,(ty==='clone'?sy:y)-r,n,n,0,0,n,n);
+  if(ty==='hue'){var im=q.getImageData(0,0,n,n),d=im.data;for(var i=0;i<d.length;i+=4){var t=d[i];d[i]=d[i+2];d[i+2]=d[i+1];d[i+1]=t;}q.putImageData(im,0,0);}
+  q.globalCompositeOperation='destination-in';var g=q.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(0.6,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(0,0,n,n);
+  return pc;}
+function buildPDiff(stage,P,S){var k=(stage-1)/(PAINTS.length-1),nd=Math.min(9,4+Math.floor(stage/2)),r0=70-k*32,T=70-k*38,diffs=[],add='';
+  var types=k<0.3?['clone','hue','add','clone','hue']:k<0.7?['clone','hue','mirror','clone','add']:['clone','mirror','hue','clone','clone'];
+  var R=document.createElement('canvas');R.width=VW;R.height=VH;var rx=R.getContext('2d');rx.drawImage(S.c,0,0);
+  for(var t=0;t<900&&diffs.length<nd;t++){var r=r0*rf(0.9,1.15),x=rf(r+10,VW-r-10),y=rf(r+10,VH-r-10);if(!farFrom(diffs,x,y,r*1.4+30))continue;
+    var ty=types[diffs.length%types.length],v=vari(S,x,y,r),ok=false;if(t>700)ty='clone';
+    if(ty==='clone'){if(v<12&&t<500)continue;for(var q=0;q<25&&!ok;q++){var a=rf(0,6.283),L=r*rf(2.2,3.6),sx=x+Math.cos(a)*L,sy=y+Math.sin(a)*L;if(sx<r||sy<r||sx>VW-r||sy>VH-r)continue;if(pdiff(S,x,y,sx,sy,r)<T)continue;
+        rx.drawImage(patch(S,'clone',x,y,r,sx,sy),x-r,y-r);ok=true;}}
+    else if(ty==='mirror'){if(pdiff(S,x,y,x,y,r,true)<T*0.9)continue;rx.drawImage(patch(S,'mirror',x,y,r),x-r,y-r);ok=true;}
+    else if(ty==='hue'){var c=avg(S,x,y,r);if(sat(c)<0.25||lum(c)<40)continue;rx.drawImage(patch(S,'hue',x,y,r),x-r,y-r);ok=true;}
+    else{var c2=avg(S,x,y,r),col=lum(c2)<90?c2.map(function(v){return v+(255-v)*0.6;}):c2.map(function(v){return v*0.4;});
+      add+='<g opacity="'+(0.95-k*0.3).toFixed(2)+'">'+iconSvg(ri(0,ICONS.length-1),x,y,r*1.3,rf(-30,30),{sw:2.6,color:hexc(col)})+'</g>';ok=true;}
+    if(!ok)continue;diffs.push({x:x,y:y,r:Math.max(34,r*0.95),found:false,ty:ty});}
+  var L=S.c.toDataURL('image/jpeg',0.9),Rr=R.toDataURL('image/jpeg',0.9);
+  return {mode:'diff',art:P,name:P.t,svgL:artSvg(L),svgR:artSvg(Rr,add),diffs:diffs,need:diffs.length,targets:diffs};}
+
 // ---------- 화면 ----------
 var app=document.getElementById('app'),screen='home',G=null;
 function go(s){screen=s;var hb=document.getElementById('hubbtn');if(hb)hb.style.display=s==='game'?'none':'';if(s!=='game')musicStop();({home:rHome,game:rGame})[s]();}
@@ -528,15 +597,23 @@ function stars(n){var s='';for(var i=0;i<3;i++)s+=i<n?'★':'☆';return s;}
 function rHome(){
   var m=D.mode,h='<h1>🔎 숨은그림 탐정</h1><div class="sub">놀이를 고르고 스테이지를 눌러요!</div><div class="modes">';
   h+='<button class="mcard'+(m==='find'?' sel':'')+'" onclick="App.mode(\'find\')"><span class="ic">'+miniIcon(4)+miniIcon(1)+'</span>숨은그림 찾기<small>그림 속에 숨은 물건을 찾아요</small></button>';
-  h+='<button class="mcard'+(m==='diff'?' sel':'')+'" onclick="App.mode(\'diff\')"><span class="ic">👀</span>다른 그림 찾기<small>두 그림에서 다른 곳을 찾아요</small></button></div><h2>스테이지</h2><div class="stages">';
-  for(var i=1;i<=STAGES;i++){var b=D.best[m][i],lock=i>D.unlocked[m];h+='<button class="sbtn'+(lock?' lock':'')+'" onclick="App.play('+i+')">'+(lock?'🔒':i)+'<small>'+(b?stars(b):'')+'</small></button>';}
-  h+='</div><div class="sub" style="margin-top:16px">스테이지가 올라갈수록 물건이 작아지고, 더 많이 돌아가 있고, 더 꼭꼭 숨어요.<br>두 손가락으로 그림을 크게 볼 수 있어요 🤏</div>';
+  h+='<button class="mcard'+(m==='diff'?' sel':'')+'" onclick="App.mode(\'diff\')"><span class="ic">👀</span>다른 그림 찾기<small>두 그림에서 다른 곳을 찾아요</small></button></div>';
+  var art=D.theme==='art',km=artKey();
+  h+='<div class="themes"><button class="tbtn'+(art?'':' sel')+'" onclick="App.theme(\'line\')">✏️ 선 그림</button><button class="tbtn'+(art?' sel':'')+'" onclick="App.theme(\'art\')">🖼️ 명화</button></div><h2>'+(art?'명화 미술관':'스테이지')+'</h2><div class="stages">';
+  for(var i=1;i<=nStages();i++){var b=D.best[km][i],lock=i>D.unlocked[km];
+    if(art)h+='<button class="sbtn art'+(lock?' lock':'')+'" onclick="App.play('+i+')"'+(lock?'':' style="background-image:url(art/'+PAINTS[i-1].f+'.jpg)"')+'><span class="no">'+(lock?'🔒':i)+'</span><small>'+(b?stars(b):'')+'</small></button>';
+    else h+='<button class="sbtn'+(lock?' lock':'')+'" onclick="App.play('+i+')">'+(lock?'🔒':i)+'<small>'+(b?stars(b):'')+'</small></button>';}
+  h+='</div><div class="sub" style="margin-top:16px">'+(art?'유명한 화가들의 진짜 그림이에요. 뒤로 갈수록 더 꼭꼭 숨어요.':'스테이지가 올라갈수록 물건이 작아지고, 더 많이 돌아가 있고, 더 꼭꼭 숨어요.')+'<br>두 손가락으로 그림을 크게 볼 수 있어요 🤏</div>';
   app.innerHTML=h;
 }
 function miniIcon(i,size){size=size||56;return '<svg viewBox="0 0 100 100" width="'+size+'" height="'+size+'" style="vertical-align:middle"><path d="'+ICONS[i][1]+'" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>';}
-function start(stage){G=D.mode==='find'?buildFind(stage):buildDiff(stage);G.stage=stage;G.hints=3;G.used=0;G.found=0;G.done=false;Z={s:1,x:0,y:0};go('game');}
+function start(stage){if(D.theme==='art'){var P=PAINTS[stage-1];app.innerHTML='<div class="loading">🖼️<br>「'+P.t+'」<br><small>'+P.a+'</small><br><small>그림을 걸고 있어요…</small></div>';
+    loadArt(P,function(S){if(!S){app.innerHTML='<div class="loading">그림을 못 불러왔어요 😢<br><button class="btn" onclick="App.go(\'home\')">처음으로</button></div>';return;}
+      G=D.mode==='find'?buildPFind(stage,P,S):buildPDiff(stage,P,S);begin(stage);});return;}
+  G=D.mode==='find'?buildFind(stage):buildDiff(stage);begin(stage);}
+function begin(stage){G.stage=stage;G.hints=3;G.used=0;G.found=0;G.done=false;Z={s:1,x:0,y:0};go('game');}
 function rGame(){
-  var h='<div class="game"><div class="hud"><button class="pill" onclick="App.go(\'home\')">◀</button><span class="pill">'+G.name+' · '+G.stage+'단계</span><span class="pill" id="cnt"></span><span class="grow"></span>'+
+  var h='<div class="game"><div class="hud"><button class="pill" onclick="App.go(\'home\')">◀</button><span class="pill">'+(G.art?'「'+G.name+'」<span class="by"> '+G.art.a+'</span>':G.name+' · '+G.stage+'단계')+'</span><span class="pill" id="cnt"></span><span class="grow"></span>'+
     '<button class="hb" id="hn" onclick="App.hint()"></button><button class="hb" onclick="App.zreset()">🔍 원래대로</button><button class="hb" id="mu" onclick="App.mu()"></button><button class="hb" id="sf" onclick="App.sf()"></button></div>';
   if(G.mode==='find')h+='<div class="area find" id="area"><div class="scene" id="sc0"><div class="layer" id="ly0">'+G.svg+'</div></div><div class="targets" id="tgs">'+
     G.items.map(function(o,i){return '<div class="tg" id="t'+i+'">'+miniIcon(o.id,52)+'<span>'+ICONS[o.id][0]+'</span></div>';}).join('')+'</div></div>';
@@ -586,7 +663,7 @@ function tap(el,cx,cy){
   if(hit!==null){var t=G.targets[hit];t.found=true;G.found++;sfx('ok');
     var rad=G.mode==='find'?t.s*0.68:t.r;
     eachSvg(function(svg){svg.querySelector('.marks').appendChild(svgEl('circle',{cx:t.x,cy:t.y,r:rad,fill:'none',stroke:'#ff3b6b','stroke-width':6,'class':'ring'}));});
-    if(G.mode==='find'){var g=document.getElementById('h'+hit);if(g){var p=g.querySelector('path');p.setAttribute('stroke','#ff3b6b');p.setAttribute('stroke-width',String(parseFloat(p.getAttribute('stroke-width'))*1.6));}
+    if(G.mode==='find'){var g=document.getElementById('h'+hit);if(g){g.setAttribute('opacity','1');var p=g.querySelector('path');p.setAttribute('stroke','#ff3b6b');p.setAttribute('stroke-width',String(parseFloat(p.getAttribute('stroke-width'))*1.6));}
       var tg=document.getElementById('t'+hit);if(tg)tg.className='tg done';}
     updHud();if(G.found>=G.need)win();}
   else{sfx('no');G.miss=(G.miss||0)+1;G.missT=(G.missT||[]).filter(function(t){return now-t<4000;});G.missT.push(now);
@@ -599,18 +676,19 @@ function hint(){
 }
 function win(){try{kidsGate.add(1);}catch(e){}
   G.done=true;musicStop();setTimeout(function(){sfx('win');},250);
-  var s=G.used===0?3:(G.used===1?2:1),m=D.mode;if((G.miss||0)>G.need*2)s=Math.max(1,s-1);if(!D.best[m][G.stage]||s>D.best[m][G.stage])D.best[m][G.stage]=s;if(D.unlocked[m]<=G.stage)D.unlocked[m]=G.stage+1;save();
+  var s=G.used===0?3:(G.used===1?2:1),m=artKey(),P=G.art;if((G.miss||0)>G.need*2)s=Math.max(1,s-1);if(!D.best[m][G.stage]||s>D.best[m][G.stage])D.best[m][G.stage]=s;if(D.unlocked[m]<=G.stage)D.unlocked[m]=G.stage+1;save();
   confetti();
   setTimeout(function(){var o=document.createElement('div');o.className='overlay';
     o.innerHTML='<div class="panel"><div class="big">🕵️</div><div style="font-size:34px">모두 찾았어요! 🎉</div><div class="rate">'+stars(s)+'</div><div style="font-size:20px;color:#6f8a83">'+(G.used?'힌트 '+G.used+'번 · ':'')+'잘못 누른 것 '+(G.miss||0)+'번'+((G.miss||0)>G.need*2?'<br>다음엔 잘 보고 눌러 봐요!':(G.used?'':'<br>힌트 없이 찾았어요! 최고!'))+'</div>'+
-      (G.stage<STAGES?'<button class="btn" id="nx">다음 스테이지 ▶</button>':'<div style="font-size:24px;margin-top:10px">🏆 모든 스테이지를 깼어요!</div>')+'<button class="btn ghost" id="ag">새 그림으로 한 번 더</button><button class="btn ghost" id="ls">처음으로</button></div>';
-    document.body.appendChild(o);var nx=o.querySelector('#nx');if(nx)nx.onclick=function(){o.remove();start(G.stage+1);};
+      (P?'<div class="pinfo"><b>「'+P.t+'」</b><br>'+P.a+' · '+P.y+'<br><span>'+P.s+'</span></div>':'')+
+      (G.stage<nStages()?'<button class="btn" id="nx">다음 스테이지 ▶</button>':'<div style="font-size:24px;margin-top:10px">🏆 모든 스테이지를 깼어요!</div>')+'<button class="btn ghost" id="ag">'+(P?'다시 숨겨서 한 번 더':'새 그림으로 한 번 더')+'</button><button class="btn ghost" id="ls">처음으로</button></div>';
+    document.body.appendChild(o);if(P)try{kidsSpeak(P.a+'의 '+P.t+'. '+P.s,0.95);}catch(e){}var nx=o.querySelector('#nx');if(nx)nx.onclick=function(){o.remove();start(G.stage+1);};
     o.querySelector('#ag').onclick=function(){o.remove();start(G.stage);};o.querySelector('#ls').onclick=function(){o.remove();go('home');};},900);
 }
 function confetti(){var em=['🎉','⭐','🎊','✨','🔎'];for(var i=0;i<24;i++){var s=document.createElement('div');s.className='conf';s.textContent=em[i%em.length];s.style.left=ri(0,95)+'vw';
   s.style.animationDuration=(1.6+Math.random()*1.6)+'s';s.style.animationDelay=(Math.random()*0.5)+'s';document.body.appendChild(s);(function(n){setTimeout(function(){n.remove();},4000);})(s);}}
 window.addEventListener('resize',function(){if(screen==='game'&&G)setTimeout(function(){Z={s:1,x:0,y:0};layout();},150);});
-window.App={go:go,mode:function(m){D.mode=m;save();rHome();},play:start,hint:hint,
+window.App={go:go,mode:function(m){D.mode=m;save();rHome();},theme:function(t){D.theme=t;save();rHome();},play:start,hint:hint,
   zreset:function(){Z={s:1,x:0,y:0};applyZ();},
   mu:function(){D.music=!D.music;save();updHud();if(D.music)musicStart();else musicStop();},sf:function(){D.sfx=!D.sfx;save();updHud();}};
 window.__T={buildFind:buildFind,buildDiff:buildDiff};

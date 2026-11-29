@@ -15,7 +15,7 @@
 | index.html | 놀이터 첫 화면. 아이 프로필 전환(학년 K·1~6), 앱 카드, 진행 상황 | kidsHub.v1 `{profiles:[{id,name,grade}],cur}` |
 | math.html | 수학 9유형 + 고학년 6유형(UPS: 🔢큰 수·곱셈·나눗셈, 🍕분수, 🔟소수, 🧮약수·배수, 📐도형·넓이(SVG 그림), 📊규칙·평균·비율). 학년(K/1~6)별 단계 범위 GRADES(4학년 5~6, 5학년 6~7, 6학년 7~8). 4~6학년은 UPS 2번 + 옛 유형 5개(inverse·estimate·pattern·word·error, 단계 5로 고정)로 세트를 만든다. 분수·소수 답은 키패드 / · . 키, p.chk{t:'fr'(기약분수 검사)|'dec'}로 채점. 부모 화면(비밀번호) | kidsMath.v1 (p1), kidsMath.v1.<id> (다른 아이) |
 | maze.html | 미로 탐험대. 난이도 5가지×10단계: 쉬움·보통·어려움 + 🌋고수(16칸~, 열쇠·문 2쌍) + 👑전설(20칸~, 열쇠·문 3쌍, 🌫️안개: 주변만 보임). 칸은 최소 13px | kidsMaze.v1 `{unlocked:{난이도:단계},best}` |
-| hidden.html | 숨은그림 탐정(선 그림 장면 10종, 다른 그림 찾기) | kidsHidden.v2 |
+| hidden.html | 숨은그림 탐정: 숨은그림 찾기·다른 그림 찾기 × 테마 2가지. ✏️선 그림(장면 10종) / 🖼️명화(PAINTS 13점, art/*.jpg, 판 하나=그림 하나). 명화는 캔버스로 색을 읽어 아이콘을 주변 색으로 숨기고(뒤 판일수록 작고 흐림), 다른 그림은 오른쪽 그림을 캔버스로 만듦(clone 다른 곳 복사·mirror 뒤집기·hue 색 바꾸기·add 아이콘, 가장자리 부드럽게). 깨면 그림 제목·화가·설명을 읽어줌 | kidsHidden.v2 `{mode,theme,unlocked:{find,diff,pfind,pdiff},best:{...}}` |
 | memory.html | 짝 맞추기 3/8/12/18/24/30쌍, 둘이서 모드 | kidsMemory.v1 |
 | hospital.html | 동물 병원. SVG 동물 13종, 손가락 동작(문지르기·끌어다 놓기) | kidsHospital.v1 |
 | clock.html | 시계 놀이 5단계 | kidsClock.v1 |
@@ -31,7 +31,8 @@
 | compose.html | 🎼 작곡 스튜디오: 피아노 롤 캔버스(가로=8분음표 칸, 한 화면 가로 4마디·세로 2마디, 누르면 음, 끌면 길게, 다시 누르면 지움, ♯반음 보기) 4트랙 — 🎹멜로디(도4~도6)·🎸반주(도3~도5)·🥁드럼(킥·스네어·하이햇·박수)·🎼코드 반주(마디마다 C/Dm/Em/F/G/Am/G7/E, 길게·쿵짝·펼쳐서). 악기 8가지 WebAudio 합성(inst()는 실시간·OfflineAudioContext 공용), 빠르기 60~180, 4/8/12/16마디, ↩️되돌리기, 마디 복사·붙이기, 곡 목록 자동 저장·이름·복사, 💾 WAV(32kHz 모노) 내려받기·공유(navigator.share). 음 16개 이상 처음 만들면 kidsGate.add(1). 💡도우미(HP): 🎼코드 진행 3가지(progs: 마디별 멜로디 음과 코드 음 일치 점수, 🎯맞게·🌞밝게(C/F/G/G7)·🌙부드럽게(이어지는 진행 보너스), 끝은 C), 🎹반주 모양, 🥁리듬 4가지(RHY), 🎶화음(3도 아래)·베이스 2가지(반주 트랙에 넣음), ✨멜로디 이어 쓰기(빈 마디에 코드 음으로 3가지). 모두 ▶들어 보기(임시 복사본으로 재생) → ✅이걸로(snap 후 적용, ↩️ 가능) | kidsCompose.v1 `{songs:[{id,name,bpm,bars,mel,acc,drum,chord}],cnt,sfx}` |
 | paint.html | 🖌️ 그림 그리기(자유 그림): 종이 5가지(흰 도화지·수채화 종이·캔버스 천·갈색·검은 종이, paper()가 질감을 만듦, bg 캔버스) + 그림 층(fg 캔버스). 붓 13가지: 연필·크레용(점 질감)·사인펜·수채화(multiply 번짐)·유화(획마다 붓털 ST.br, 아래 색을 찍어 섞음)·파스텔·스프레이·반짝이·무지개 펜·손가락 문지르기(smudge)·🌟도장(이모지 12개)·🎨채우기·지우개. 색 24, 굵기 5, ↩️되돌리기 10번. 작품은 IndexedDB 'kidsPaint'(합친 그림 JPEG + 그림 층 PNG, ✏️이어 그리기), 📷사진 저장(공유/내려받기). 새 작품 처음 저장 때 kidsGate.add(1) | kidsPaint.v1 `{paper,brush,color,size,stamp}` + IndexedDB |
 | restaurant.html | 🍳 꼬마 요리사 레스토랑: 레시피 RC 12가지(샌드위치·달걀프라이·주먹밥·과일 주스·샐러드·햄버거·팬케이크·스파게티·피자·라면·카레라이스·딸기 케이크). 단계 종류 add(선반에서 재료 고르기, 2번 틀리면 반짝)·cut(🔪톡톡)·cook(🔥불 켜고 초록 칸에서 불 끄기, 일찍 끄면 다시 켜기, 너무 늦으면 타서 다시, 익으면 COOKED로 모양 바뀜)·stir(손가락으로 빙글빙글)·press(꾹 누르기)·serve. 📖요리 교실(시간 제한 없음) + 🍽️레스토랑 영업(날마다 메뉴 3+일수, 손님 최대 3명 대기, 1학년 이상은 기다림 막대, 유치원은 없음, 요리당 💰10 + 빨리 주면 팁 5). 유치원은 선반 재료 4개·썰기 3번·초록 칸 넓게. 요리 하나 완성할 때마다 kidsGate.add(1) | kidsRestaurant.v1 `{coins,served,day,best,cooked,voice,sfx}` |
-| sw.js | 캐시 이름 `playground-vN`, FILES 목록 | |
+| sw.js | 캐시 이름 `playground-vN`, FILES 목록(art/*.jpg 포함) | |
+| art/*.jpg | 명화 13점(퍼블릭 도메인, 화가 사망 70년 이상·누드·폭력 없는 그림만). 긴 변 1400px JPEG q80. 출처: github pmilovanov/hermitage-art(에르미타주 소장), jcjohnson/neural-style(별이 빛나는 밤). 새 그림은 PAINTS 끝에 추가(판 번호=기록 키) | |
 | manifest.webmanifest, icon-*.png | 앱 설치용 | |
 
 화면 크기: 모든 페이지 `<head>`의 viewport 바로 아래에 배율 스크립트(`window.kidsFit`)가 있다. 페이지가 전역 변수 `screen`을 덮어써도 되도록 스크립트가 `window.screen`을 미리 잡아 둔다. index.html의 `📐 화면 크기`에서 60~130%로 바꾸고 kidsUI.v1 `{scale}`에 저장한다. viewport 배율 방식이라 터치 좌표가 틀어지지 않는다(태블릿·모바일 크롬에서만 동작, PC 크롬은 무시).
