@@ -32,6 +32,7 @@
 | paint.html | 🖌️ 그림 그리기(자유 그림): 종이 5가지(흰 도화지·수채화 종이·캔버스 천·갈색·검은 종이, paper()가 질감을 만듦, bg 캔버스) + 그림 층(fg 캔버스). 붓 13가지: 연필·크레용(점 질감)·사인펜·수채화(multiply 번짐)·유화(획마다 붓털 ST.br, 아래 색을 찍어 섞음)·파스텔·스프레이·반짝이·무지개 펜·손가락 문지르기(smudge)·🌟도장(이모지 12개)·🎨채우기·지우개. 색 24, 굵기 5, ↩️되돌리기 10번. 작품은 IndexedDB 'kidsPaint'(합친 그림 JPEG + 그림 층 PNG, ✏️이어 그리기), 📷사진 저장(공유/내려받기). 새 작품 처음 저장 때 kidsGate.add(1) | kidsPaint.v1 `{paper,brush,color,size,stamp}` + IndexedDB |
 | restaurant.html | 🍳 꼬마 요리사 레스토랑: 레시피 RC 12가지(샌드위치·달걀프라이·주먹밥·과일 주스·샐러드·햄버거·팬케이크·스파게티·피자·라면·카레라이스·딸기 케이크). 단계 종류 add(선반에서 재료 고르기, 2번 틀리면 반짝)·cut(🔪톡톡)·cook(🔥불 켜고 초록 칸에서 불 끄기, 일찍 끄면 다시 켜기, 너무 늦으면 타서 다시, 익으면 COOKED로 모양 바뀜)·stir(손가락으로 빙글빙글)·press(꾹 누르기)·serve. 📖요리 교실(시간 제한 없음) + 🍽️레스토랑 영업(날마다 메뉴 3+일수, 손님 최대 3명 대기, 1학년 이상은 기다림 막대, 유치원은 없음, 요리당 💰10 + 빨리 주면 팁 5). 유치원은 선반 재료 4개·썰기 3번·초록 칸 넓게. 요리 하나 완성할 때마다 kidsGate.add(1) | kidsRestaurant.v1 `{coins,served,day,best,cooked,voice,sfx}` |
 | kitchen3d.html | 🥘 3D 주방(시험판, 진짜 3D): three.min.js(r128, 로컬 파일, 오프라인 캐시)로 주방을 그림. 요리 4가지 RECS(샌드위치·달걀프라이·햄버거·팬케이크), 단계 add(선반→접시에 쌓기)·pan(팬에 넣기, 달걀은 깨지고 반죽은 부음)·cook(빨간 손잡이로 불 켜고 초록 칸에서 끄기, 넘으면 탐→다시)·flip(팬케이크 뒤집기)·plate. 가로/세로 배치 layout(), 카메라는 fitCam이 판이 다 보이게 거리 계산, 끌면 돌려 보기. 유치원은 노란 동그라미 힌트가 늘 보임. ✨예쁘게/⚡빠르게(그림자·해상도), fps가 24 밑이면 자동으로 ⚡. 완성하면 kidsGate.add(1) + 레스토랑 💰10. App.dbg()는 테스트용 | kidsKitchen3d.v1 `{best,q,sfx,voice}` |
+| garage3d.html | 🔧 꼬마 정비소(3D, three.js): 동물 손님 차(sedan·truck·van·sports, makeCar)가 들어오면 문제 PROBS 7가지(tire 펑크·dirty 흙·light 불빛·fuel 기름·oil 엔진 오일·dent 찌그러짐·paint 새 색깔)를 고침. 고친 차 수에 따라 문제 1→3개(유치원 최대 2개), 필요한 도구 ≤6. planSteps가 단계로 바꿈: lift/down(빨간 버튼)·tool(도구를 들고 부위를 누름, 망치 3번)·pick(새 바퀴·전구 끼우기)·tap(보닛 열고 닫기)·fill(오일·주유, 초록 칸에서 멈춤, 넘치면 다시)·rub(스펀지로 문지르기, 끌기)·paint(색 9가지)·go(차 눌러 보내기). 부위 판정은 near()로 넉넉하게. 유치원은 노란 동그라미 늘 보임. 차 한 대마다 kidsGate.add(1). App.force/dbg는 테스트용 | kidsGarage3d.v1 `{fixed,stars,q,sfx,voice}` |
 | three.min.js | three.js r128(MIT). 외부 리소스 금지 규칙의 예외: 3D 페이지만 로컬 파일로 씀 | |
 | sw.js | 캐시 이름 `playground-vN`, FILES 목록(art/*.jpg 포함) | |
 | art/*.jpg | 명화 13점(퍼블릭 도메인, 화가 사망 70년 이상·누드·폭력 없는 그림만). 긴 변 1400px JPEG q80. 출처: github pmilovanov/hermitage-art(에르미타주 소장), jcjohnson/neural-style(별이 빛나는 밤). 새 그림은 PAINTS 끝에 추가(판 번호=기록 키) | |
@@ -68,6 +69,6 @@
 - 휴대폰에서 읽는 경우가 많으니 답은 짧게 쓴다.
 
 ## 남은 할 일
-1. 3D 주방 시험: 태블릿 fps를 보고 병원·코딩도 3D로 할지 정하기
+1. 3D 주방·정비소: 태블릿 fps를 보고 병원·코딩도 3D로 할지 정하기
 2. 후보(미정): 🗺️ 지도 탐험(우리 가족 여행 지도)
 3. 보류: 📱 휴대폰 리모컨(Firebase 주소만 넣으면 켜짐)
