@@ -72,6 +72,19 @@ h1{font-weight:normal;font-size:42px;text-align:center;margin:8px 0 2px}
 .btn{display:block;width:100%;font-size:24px;padding:12px;border-radius:22px;background:var(--main);color:#fff;box-shadow:0 6px 0 var(--main-d);margin-top:10px}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--line);border:3px solid var(--line)}
 .load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;background:#fff4e6}
+.top>.hb:first-child{width:56px;height:56px;padding:0;border-radius:50%;background:var(--main);background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%);color:#fff;font-size:24px;box-shadow:0 4px 0 var(--main-d);display:inline-flex;align-items:center;justify-content:center}
+.top>.hb{min-height:56px;font-size:24px}
+.card{padding:8px 10px;border-radius:24px;box-shadow:0 4px 0 var(--line),0 8px 18px rgba(0,0,0,.08)}
+.chip{font-size:15px;min-width:54px;position:relative}.chip .em{font-size:32px}
+.chip.now{animation:kcp 1.4s ease-in-out infinite}
+@keyframes kcp{50%{transform:scale(1.1)}}
+.chip.ok:after{content:'✔';position:absolute;top:-4px;right:-2px;width:22px;height:22px;border-radius:50%;background:#2ecc71;color:#fff;font-size:13px;line-height:22px;text-align:center;font-family:Jua,sans-serif}
+.msg{font-size:28px;padding:12px 26px;border:4px solid var(--line);box-shadow:0 5px 0 var(--line),0 10px 24px rgba(0,0,0,.12);border-radius:28px}
+.msg.good{border-color:#8ce99a;animation:kmg .5s ease-out}.msg.bad{border-color:#ffa8a8;animation:kmb .4s}
+@keyframes kmg{40%{transform:translateX(-50%) scale(1.08)}}
+@keyframes kmb{25%{transform:translateX(calc(-50% - 8px))}75%{transform:translateX(calc(-50% + 8px))}}
+#kpt{position:fixed;z-index:7;font-size:60px;pointer-events:none;animation:kptb .8s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+@keyframes kptb{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
 </style>
 <style id="kidsTheme">
 /* kidsTheme: 공통 꾸미기(모든 게임 공통). 페이지 :root의 --main --main-d --line --bg 색을 씀 */
@@ -342,6 +355,11 @@ window.App={start:function(i){ac();start(i);},home:home,q:function(v){D.q=v;save
 if(!window.THREE){document.getElementById('app').innerHTML='<h1>🍳 3D 주방</h1><div class="sub">3D를 불러오지 못했어요. 인터넷을 켜고 다시 열어 주세요.</div>';}else home();
 })();
 </script>
+<script>(function(){var last=Date.now(),el=null;document.addEventListener('pointerdown',function(){last=Date.now();if(el)el.style.display='none';},true);
+setInterval(function(){if(!window.App||!App.dbg)return;var d=null;try{d=App.dbg();}catch(e){}
+if(!el){el=document.createElement('div');el.id='kpt';el.textContent='👇';el.style.display='none';document.body.appendChild(el);}
+if(!d||d.done||d.busy||!d.p||d.moving||d.fire||d.filling||Date.now()-last<5000){el.style.display='none';return;}
+el.style.display='';el.style.left=(d.p.x-30)+'px';el.style.top=(d.p.y-96)+'px';},250);})();</script>
 <a href="index.html" style="position:fixed;left:10px;bottom:10px;z-index:5;background:#fff;border-radius:999px;padding:8px 16px;font-size:18px;color:#3b2f2a;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.1);font-family:inherit" id="hubbtn">🎈 놀이터</a>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}}</script>
 </body>
