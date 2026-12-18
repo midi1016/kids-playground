@@ -95,6 +95,32 @@ h2{font-weight:normal;font-size:28px;text-align:center;margin:18px 0 10px}
   .stages{grid-template-columns:repeat(10,1fr)}
 }
 </style>
+<style id="kidsTheme">
+/* kidsTheme: 공통 꾸미기(모든 게임 공통). 페이지 :root의 --main --main-d --line --bg 색을 씀 */
+body{background-image:radial-gradient(rgba(255,255,255,.75) 2px,transparent 2.6px),linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 380px);background-size:26px 26px,100% 100%}
+#app h1{display:table;margin:6px auto 6px;padding:6px 30px 9px;border-radius:999px;background:var(--main);background-image:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,0) 60%);color:#fff;box-shadow:0 5px 0 var(--main-d),0 10px 22px rgba(0,0,0,.1);text-shadow:0 2px 0 rgba(0,0,0,.18);line-height:1.2;max-width:96%}
+#app h2,#app h3{color:var(--ink)}
+#app h3:before,#app h2:before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--main);box-shadow:0 0 0 4px rgba(255,255,255,.9),0 0 0 6px var(--line);margin-right:12px;vertical-align:.12em}
+.btn{background-image:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%);text-shadow:0 2px 0 rgba(0,0,0,.15);transition:transform .08s}
+.btn:active{transform:translateY(4px)}
+.opt,.mode,.mcard,.tcard,.dbtn,.stg,.rc,.song,.sz,.tht,.pp,.tab,.sbtn,.tbtn{transition:transform .1s;box-shadow:0 6px 0 var(--line),0 10px 20px rgba(0,0,0,.05)}
+.opt:active,.mode:active,.mcard:active,.tcard:active,.dbtn:active,.rc:active,.song:active,.sz:active,.tht:active,.pp:active,.tab:active,.sbtn:active,.tbtn:active{transform:translateY(4px) scale(.98)}
+.mode,.mcard,.tcard,.rc{border-radius:28px}
+.mode .em,.mcard .em,.rc .em,.tcard .em{display:inline-block;animation:ktb 3.2s ease-in-out infinite}
+.mode:nth-child(2n) .em,.rc:nth-child(2n) .em{animation-delay:-1.6s}
+@keyframes ktb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-4deg)}}
+.opt.sel,.mcard.sel,.tcard.sel,.dbtn.sel,.song.sel,.sz.sel,.tht.on,.tab.on,.tbtn.sel,.pc.sel{position:relative;transform:translateY(-3px);box-shadow:0 0 0 4px var(--main),0 8px 0 var(--main-d),0 12px 22px rgba(0,0,0,.1)!important;border-color:var(--main)!important}
+.opt.sel:after,.mcard.sel:after,.tcard.sel:after,.dbtn.sel:after,.song.sel:after,.sz.sel:after,.pc.sel:after{content:'✔';position:absolute;top:-12px;right:-10px;width:36px;height:36px;border-radius:50%;background:var(--main);color:#fff;font-size:20px;line-height:36px;text-align:center;box-shadow:0 3px 0 var(--main-d);z-index:2;font-family:Jua,sans-serif;animation:ktp .25s ease-out both}
+@keyframes ktp{from{transform:scale(0)}to{transform:scale(1)}}
+.panel{border-radius:32px;box-shadow:0 10px 0 rgba(0,0,0,.12),0 20px 40px rgba(0,0,0,.15);animation:ktp2 .25s ease-out both}
+@keyframes ktp2{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+#hubbtn{font-size:21px!important;padding:10px 20px!important;border:3px solid var(--line)!important;box-shadow:0 4px 0 var(--line)!important}
+.hud{background:rgba(255,255,255,.75);border-radius:30px;padding:5px 8px;box-shadow:0 4px 0 var(--line),0 8px 18px rgba(0,0,0,.05)}
+.hud>button:first-child{width:52px;height:52px;padding:0!important;border-radius:50%!important;background:var(--main)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%)!important;color:#fff!important;font-size:24px!important;box-shadow:0 4px 0 var(--main-d)!important;border:0!important;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.hud>button:first-child:active{transform:translateY(3px);box-shadow:0 1px 0 var(--main-d)!important}
+.hud .pill{font-size:21px;box-shadow:0 3px 0 var(--line)}
+.opt[style*="padding:8px"].sel:after{display:none}
+</style>
 </head>
 <body>
 <div id="app"></div>
