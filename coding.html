@@ -124,6 +124,32 @@ h3{font-weight:normal;font-size:24px;margin:14px 0 8px}
 .cmd.io{background:#40c057}.cmd.calc{background:#f59f00}.cmd.mem{background:#9775fa}.cmd.cond{background:#e8590c}
 .plist{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .pline{display:flex;align-items:center;gap:8px}.pline .no{width:26px;text-align:right;color:var(--sub);font-size:16px}
+
+/* 플레이 화면 다듬기 */
+.pb,.pal2 button,.ctl .go{background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0) 55%)!important}
+.pb:active,.pal2 button:active,.ctl button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.18)!important}
+.prog .tile:last-child,.prog .rep:last-child,.rules .rule:last-child{animation:tpop .35s ease-out}
+@keyframes tpop{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.prog .ph{border:3px dashed var(--line);border-radius:18px;padding:16px 10px;margin:4px 0;box-sizing:border-box}
+.rules .rule{box-shadow:0 3px 0 #ffd8a8}
+.ev,.ac{box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.desc{border:3px solid var(--line)}
+.tile.run{animation:trun .4s ease-in-out infinite alternate}
+@keyframes trun{to{transform:translateY(-6px) scale(1.06)}}
+.box{box-shadow:0 3px 0 rgba(0,0,0,.12)}
+@media (min-width:760px) and (min-height:760px),(min-width:1100px) and (min-height:700px){
+.pb{min-width:78px;height:78px;font-size:28px;border-radius:18px}.pb small{font-size:15px}
+.tile{min-width:68px;height:68px;font-size:26px;border-radius:16px}
+.rep .slot{width:56px;height:56px}
+.pal2 button{padding:12px 14px;font-size:21px}
+.ev,.ac{font-size:21px;padding:10px 12px}
+.plab{font-size:18px}
+.ctl button{font-size:24px;padding:14px 6px}
+.prog .ph{font-size:21px}
+.box{width:60px;height:60px;font-size:28px}
+.pal .cmd{min-height:72px!important;font-size:23px!important;padding:0 16px}
+}
+.pal .cmd{background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0) 55%)}.pal .cmd:active{transform:translateY(4px)}
 </style>
 <style id="kidsTheme">
 /* kidsTheme: 공통 꾸미기(모든 게임 공통). 페이지 :root의 --main --main-d --line --bg 색을 씀 */
@@ -426,7 +452,7 @@ function fBoard(){var M=G.M,exp=M.f(M.ex);
 function fProg(){var p=G.prog,h='';if(!p.length)h='<div class="ph">아래 명령을 눌러 기계 순서를 만들어요 👇<br><small>끝까지 하면 <b>처음부터 다시</b> 해요 (상자가 없을 때까지)</small></div>';
   else{h='<div class="plist">';p.forEach(function(c,i){h+='<div class="pline"><span class="no">'+(i+1)+'</span><button class="cmd '+CMDS[c][1]+(G.pc===i?' run':'')+'" data-pi="'+i+'" style="'+(G.pc===i?'outline:5px solid #ffd43b':'')+(G.errAt===i?';outline:5px solid #fa5252':'')+'" onclick="App.fDel('+i+')">'+CMDS[c][0]+'</button></div>';});h+='<div class="pline"><span class="no">↩</span><span style="color:var(--sub);font-size:17px">처음으로 돌아가요</span></div></div>';}
   var pe=document.getElementById('prog');pe.innerHTML=h;
-  var ph='';G.M.pal.forEach(function(c){ph+='<button class="cmd '+CMDS[c][1]+'" data-c="'+c+'" style="height:56px;font-size:19px" onclick="App.fAdd(\''+c+'\')">'+CMDS[c][0]+'</button>';});document.getElementById('pal').innerHTML=ph;
+  var ph='';G.M.pal.forEach(function(c){ph+='<button class="cmd '+CMDS[c][1]+'" data-c="'+c+'" style="min-height:56px;font-size:19px" onclick="App.fAdd(\''+c+'\')">'+CMDS[c][0]+'</button>';});document.getElementById('pal').innerHTML=ph;
   document.getElementById('ctl').innerHTML=G.running?'<button onclick="App.fStop()">■ 멈추기</button><button onclick="App.fSpeed()">'+(G.speed>1?'🐇 빠르게':'🐢 보통')+'</button>':'<button onclick="App.fBack()">⌫ 하나</button><button onclick="App.fClear()">🗑️ 모두</button><button class="go" onclick="App.fRun()">▶ 기계 켜기</button>';
   document.getElementById('bc').innerHTML='🧱 '+p.length+'개';coachSoon();}
 function fAdd(c){var now=Date.now();if(now-lastAdd<180||G.running)return;lastAdd=now;ac();if(G.prog.length>=14)return;G.prog.push(c);G.errAt=-1;sfx('add');fProg();}
