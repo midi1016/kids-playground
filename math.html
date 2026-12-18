@@ -167,7 +167,18 @@ body{background-image:radial-gradient(rgba(255,255,255,.75) 2px,transparent 2.6p
 .hud>button:first-child:active{transform:translateY(3px);box-shadow:0 1px 0 var(--main-d)!important}
 .hud .pill{font-size:21px;box-shadow:0 3px 0 var(--line)}
 .opt[style*="padding:8px"].sel:after{display:none}
+/* 플레이 반응: 맞힘 톡 튀기 + ✔, 힌트 깜빡 */
+.opt.ok,.ch.yes,.choices button.yes{animation:ktok .5s ease-out;position:relative}
+.opt.ok:after,.ch.yes:after,.choices button.yes:after{content:'✔';position:absolute;top:-12px;right:-10px;width:38px;height:38px;border-radius:50%;background:#2ecc71;color:#fff;font-size:22px;line-height:38px;text-align:center;box-shadow:0 3px 0 #22a35a;font-family:Jua,sans-serif;animation:ktp .3s ease-out both}
+@keyframes ktok{0%{transform:scale(1)}35%{transform:scale(1.14) rotate(-3deg)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+.opt.hint,.t.hint,.ing.hint,.key.hint{animation:kthint 1s ease-in-out infinite}
+@keyframes kthint{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.msg .good,.msg .ok{display:inline-block;animation:ktok .5s ease-out}
+#ktGoal{position:fixed;right:14px;top:84px;z-index:98;background:#fff;border:4px solid #4d96ff;color:#1c4f9c;font-family:Jua,sans-serif;font-size:24px;padding:8px 18px;border-radius:999px;box-shadow:0 5px 0 #2f6fd1,0 10px 24px rgba(0,0,0,.15);pointer-events:none;animation:ktgoal 1.8s ease-out both}
+#ktGoal b{font-weight:normal;color:#2ecc71}
+@keyframes ktgoal{0%{opacity:0;transform:translateY(20px) scale(.6)}15%{opacity:1;transform:translateY(0) scale(1.12)}25%{transform:scale(1)}80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
 </style>
+<script id="kidsFx">(function(){var G=window.kidsGate;if(!G||!G.add||G._fx)return;var a=G.add;G._fx=1;G.add=function(n){var b=null;try{b=G.get();}catch(e){}var r=a.apply(this,arguments);try{var g=G.get();if(b&&g.on&&g.cnt>b.cnt&&!G.open(b)){var o=document.getElementById('ktGoal');if(o)o.remove();o=document.createElement('div');o.id='ktGoal';o.innerHTML='📚 오늘 공부 <b>'+Math.min(g.cnt,g.goal)+'</b> / '+g.goal;document.body.appendChild(o);setTimeout(function(){if(o.parentNode)o.remove();},1900);}}catch(e){}return r;};})();</script>
 </head>
 <body>
 <div id="app"></div>

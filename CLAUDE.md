@@ -40,7 +40,7 @@
 
 화면 크기: 모든 페이지 `<head>`의 viewport 바로 아래에 배율 스크립트(`window.kidsFit`)가 있다. 페이지가 전역 변수 `screen`을 덮어써도 되도록 스크립트가 `window.screen`을 미리 잡아 둔다. index.html의 `📐 화면 크기`에서 60~130%로 바꾸고 kidsUI.v1 `{scale}`에 저장한다. viewport 배율 방식이라 터치 좌표가 틀어지지 않는다(태블릿·모바일 크롬에서만 동작, PC 크롬은 무시).
 
-공통 꾸미기: index·parent를 뺀 모든 게임 페이지의 첫 `</style>` 바로 뒤에 `<style id="kidsTheme">`가 있다(모두 같은 내용). 페이지 :root의 --main·--main-d·--line 색으로 h1 제목 띠, .btn 광택, 메뉴 카드(.opt .mode .mcard .tcard .dbtn .rc .song .sz .tht .pc 등) 눌림·고른 것 ✔ 표시, .hud 상단 바와 첫 버튼(◀)을 동그란 색 버튼으로, .panel 튀어나옴, #hubbtn을 꾸민다. 바꿀 때는 모든 페이지에 똑같이 넣는다. 새 게임도 이 블록을 복사해 넣고 :root에 --main·--main-d·--line을 정한다.
+공통 꾸미기: index·parent를 뺀 모든 게임 페이지의 첫 `</style>` 바로 뒤에 `<style id="kidsTheme">`가 있다(모두 같은 내용). 페이지 :root의 --main·--main-d·--line 색으로 h1 제목 띠, .btn 광택, 메뉴 카드(.opt .mode .mcard .tcard .dbtn .rc .song .sz .tht .pc 등) 눌림·고른 것 ✔ 표시, .hud 상단 바와 첫 버튼(◀)을 동그란 색 버튼으로, .panel 튀어나옴, #hubbtn을 꾸민다. 플레이 반응도 여기 있다: .opt.ok·.ch.yes·.choices button.yes는 톡 튀고 초록 ✔, .hint는 깜빡임. 바로 뒤 `<script id="kidsFx">`는 kidsGate.add를 감싸서 공부 개수가 늘면 오른쪽 위에 '📚 오늘 공부 n / 목표'(#ktGoal)를 잠깐 띄운다. 바꿀 때는 모든 페이지에 똑같이 넣는다. 새 게임도 이 블록을 복사해 넣고 :root에 --main·--main-d·--line을 정한다.
 
 읽어주기: 모든 페이지 `<head>`의 배율 스크립트 다음에 공통 읽어주기 스크립트가 있다. 각 페이지의 say()는 `window.kidsSpeak(글, 속도)`를 부른다(한국어 음성을 골라 쓰고, 세 번째 인자 'en'이면 영어 음성(en-US 우선), 안드로이드 크롬의 '멈춘 직후 말하기 무시' 버그를 피하려고 150ms 늦춰 말함). 새 게임도 speechSynthesis를 직접 쓰지 말고 kidsSpeak를 쓴다. index.html의 `🗣️ 소리 확인`에서 한국어 음성이 있는지 보여준다.
 
