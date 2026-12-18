@@ -100,6 +100,14 @@ h1{font-weight:normal;font-size:44px;text-align:center;margin:6px 0 2px}
 .rate{font-size:54px;letter-spacing:6px;color:#f0a500}
 .conf{position:fixed;top:-60px;font-size:36px;pointer-events:none;z-index:11;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+@media (min-width:760px) and (min-height:760px),(min-width:1100px) and (min-height:700px){.pb{width:104px;font-size:18px;border-radius:20px}.pb svg{width:60px;height:60px}.tile{width:72px;height:72px}.tile svg{width:52px;height:52px}}
+.pb{background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%)!important;transition:transform .08s}
+.pb:active{transform:translateY(4px) scale(.96);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.prog .tile:last-child{animation:tpop .3s ease-out}
+@keyframes tpop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.prog .ph{border:3px dashed var(--line);border-radius:18px;padding:18px 10px;margin-top:6px;font-size:22px}
+.ctl .go{background-image:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%)}
+.ctl .go:active,.ctl button:active{transform:translateY(4px);box-shadow:none}
 </style>
 <style id="kidsTheme">
 /* kidsTheme: 공통 꾸미기(모든 게임 공통). 페이지 :root의 --main --main-d --line --bg 색을 씀 */
