@@ -77,6 +77,13 @@ h1{font-weight:normal;font-size:44px;text-align:center;margin:6px 0 8px}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--line)}
 .conf{position:fixed;top:-60px;font-size:36px;pointer-events:none;z-index:11;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+.sw{position:relative;transition:transform .12s}
+.sw:after{content:'';position:absolute;left:20%;top:14%;width:32%;height:24%;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none}
+.sw.on{transform:scale(1.16);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink)}
+.sw:active{transform:scale(.9)}
+.tb:active{transform:translateY(3px)}
+.splash{position:fixed;z-index:9;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;pointer-events:none;border:6px solid;animation:splash .55s ease-out forwards}
+@keyframes splash{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(4.5)}}
 </style>
 <style id="kidsTheme">
 /* kidsTheme: 공통 꾸미기(모든 게임 공통). 페이지 :root의 --main --main-d --line --bg 색을 씀 */
@@ -659,7 +666,7 @@ function bindC(){
   var cw=document.getElementById('cw'),pc=document.getElementById('paint'),drawing=null;
   function pt(ev){var r=cw.getBoundingClientRect();return {x:(ev.clientX-r.left)*VW/r.width,y:(ev.clientY-r.top)*VH/r.height};}
   cw.onpointerdown=function(ev){if(!G.ready||G.busy||drawing)return;ev.preventDefault();ac();var q=pt(ev);
-    if(D.brush==='fill'){G.busy=true;fillAt(q.x,q.y);setTimeout(function(){if(G)G.busy=false;},120);return;}
+    if(D.brush==='fill'){G.busy=true;try{var sp=document.createElement('div');sp.className='splash';sp.style.left=ev.clientX+'px';sp.style.top=ev.clientY+'px';sp.style.borderColor=D.color;document.body.appendChild(sp);setTimeout(function(){sp.remove();},600);}catch(er){}fillAt(q.x,q.y);setTimeout(function(){if(G)G.busy=false;},120);return;}
     try{cw.setPointerCapture(ev.pointerId);}catch(er){}pushUndo();drawing={id:ev.pointerId,x:q.x,y:q.y};var x=pc.getContext('2d');x.fillStyle=D.color;x.beginPath();x.arc(q.x,q.y,D.size/2,0,Math.PI*2);x.fill();};
   cw.onpointermove=function(ev){if(!drawing||ev.pointerId!==drawing.id)return;var q=pt(ev),x=pc.getContext('2d');x.strokeStyle=D.color;x.lineWidth=D.size;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(drawing.x,drawing.y);x.lineTo(q.x,q.y);x.stroke();drawing.x=q.x;drawing.y=q.y;};
   cw.onpointerup=cw.onpointercancel=function(ev){if(!drawing||ev.pointerId!==drawing.id)return;drawing=null;G.paintImg=pc.getContext('2d').getImageData(0,0,VW,VH);G.touched=true;};
