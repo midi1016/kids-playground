@@ -12,7 +12,7 @@
 ## 파일 구조
 | 파일 | 내용 | localStorage 키 |
 | --- | --- | --- |
-| index.html | 놀이터 첫 화면. 아이 프로필 전환(학년 K·1~6), 앱 카드(CATS: 📚공부·🧠생각 놀이·🎨만들기·🎭역할 놀이로 묶음, 새 게임은 CATS에도 넣기), 진행 상황 | kidsHub.v1 `{profiles:[{id,name,grade}],cur}` |
+| index.html | 놀이터 첫 화면(2026-12 새 디자인: 그라데이션 hero 머리글, 카테고리 알약 제목 h2.cat>span(--cc 색), 카드는 흰 동그라미 아이콘 .em·반짝 장식, 가로 1000px 이상은 4열). 아이 프로필 전환(학년 K·1~6), 앱 카드(CATS: 📚공부·🧠생각 놀이·🎨만들기·🎭역할 놀이로 묶음, 새 게임은 CATS에도 넣기), 진행 상황 | kidsHub.v1 `{profiles:[{id,name,grade}],cur}` |
 | math.html | 수학 9유형 + 고학년 6유형(UPS: 🔢큰 수·곱셈·나눗셈, 🍕분수, 🔟소수, 🧮약수·배수, 📐도형·넓이(SVG 그림), 📊규칙·평균·비율). 학년(K/1~6)별 단계 범위 GRADES(4학년 5~6, 5학년 6~7, 6학년 7~8). 4~6학년은 UPS 2번 + 옛 유형 5개(inverse·estimate·pattern·word·error, 단계 5로 고정)로 세트를 만든다. 분수·소수 답은 키패드 / · . 키, p.chk{t:'fr'(기약분수 검사)|'dec'}로 채점. 부모 화면(비밀번호) | kidsMath.v1 (p1), kidsMath.v1.<id> (다른 아이) |
 | maze.html | 미로 탐험대. 난이도 5가지×10단계: 쉬움·보통·어려움 + 🌋고수(16칸~, 열쇠·문 2쌍) + 👑전설(20칸~, 열쇠·문 3쌍, 🌫️안개: 주변만 보임). 칸은 최소 13px | kidsMaze.v1 `{unlocked:{난이도:단계},best}` |
 | hidden.html | 숨은그림 탐정: 숨은그림 찾기·다른 그림 찾기 × 테마 2가지. ✏️선 그림(장면 10종) / 🖼️명화(PAINTS 13점, art/*.jpg, 판 하나=그림 하나). 명화는 캔버스로 색을 읽어 아이콘을 주변 색으로 숨기고(뒤 판일수록 작고 흐림), 다른 그림은 오른쪽 그림을 캔버스로 만듦(clone 다른 곳 복사·mirror 뒤집기·hue 색 바꾸기·add 아이콘, 가장자리 부드럽게). 깨면 그림 제목·화가·설명을 읽어줌 | kidsHidden.v2 `{mode,theme,unlocked:{find,diff,pfind,pdiff},best:{...}}` |
